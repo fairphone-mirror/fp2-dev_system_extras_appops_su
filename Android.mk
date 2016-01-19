@@ -1,11 +1,13 @@
 # Root AOSP source makefile
 # su is built here, and 
 
+ifeq ($(FP2_USE_APPOPS_SU), true)
+
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE := su
-LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_TAGS := debug
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 LOCAL_WHOLE_STATIC_LIBRARIES := libc libcutils libutils libbinder liblog
 LOCAL_SRC_FILES := su.c daemon.c utils.c pts.c
@@ -33,3 +35,4 @@ $(SUPERUSER_RC): $(LOCAL_PATH)/init.superuser.rc | $(ACP)
 ALL_MODULES.$(LOCAL_MODULE).INSTALLED := \
     $(ALL_MODULES.$(LOCAL_MODULE).INSTALLED) $(SYMLINKS) $(SUPERUSER_RC)
 
+endif
